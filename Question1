@@ -1,0 +1,36 @@
+#include <iostream>
+#include <string>
+#include <map>
+#include <cmath>
+using namespace std;
+
+int toDecimal(const string& value, int base) {
+    int num = 0;
+    int mult = 1;
+    for (int i = value.size() - 1; i >= 0; --i) {
+        num += (value[i] - '0') * mult;
+        mult *= base;
+    }
+    return num;
+}
+
+int main() {
+    struct Root {
+        int base;
+        string value;
+    };
+
+    map<int, Root> roots;
+    int n = 4, k = 3;
+    roots[1] = {10, "4"};
+    roots[2] = {2, "111"};
+    roots[3] = {10, "12"};
+    roots = {4, "213"};
+
+    cout << "Index\tBase\tValue\tDecimal\n";
+    for (auto& r : roots) {
+        int dec = toDecimal(r.second.value, r.second.base);
+        cout << r.first << "\t" << r.second.base << "\t" << r.second.value << "\t" << dec << endl;
+    }
+    return 0;
+}
